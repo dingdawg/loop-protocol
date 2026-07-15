@@ -1,0 +1,75 @@
+{
+  "name": "dingdawg-loop",
+  "version": "2.0.10",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "description": "Governance receipts for AI agents — DingDawg Loop Protocol (DDLP) for safe scheduled agents with governance gates, compliant with EU AI Act Art. 12, Colorado AI Act (SB 24-205), and NIST AI RMF. Every loop execution is verified, receipted, and fail-closed. MCP-native, works with CrewAI, LangGraph, Claude Code, Cursor.",
+  "main": "dist/index.js",
+  "bin": {
+    "dingdawg-loop": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "prepublishOnly": "bash ../../ip-gate.sh ./dist"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "governance",
+    "scheduling",
+    "mcp",
+    "ddlp",
+    "crewai",
+    "langgraph",
+    "regulated-ai",
+    "compliance",
+    "audit",
+    "governance-receipts",
+    "receipts",
+    "audit-trail",
+    "tamper-proof",
+    "ai-governance",
+    "responsible-ai",
+    "llm-governance",
+    "signed-receipts",
+    "ai-agents",
+    "eu-ai-act",
+    "model-context-protocol"
+  ],
+  "author": "Innovative Systems Global <support@dingdawg.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "peerDependencies": {
+    "dingdawg-governance": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "dingdawg-governance": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dingdawg/loop-protocol"
+  },
+  "homepage": "https://dingdawg.com/marketplace/loop",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "mcpName": "io.github.dingdawg/dingdawg-loop"
+}
