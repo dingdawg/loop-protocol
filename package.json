@@ -4,7 +4,7 @@
   "files": [
     "dist",
     "LICENSE",
-    "README.md"
+    "README.md", "icm"
   ],
   "description": "Governance receipts for AI agents — DingDawg Loop Protocol (DDLP) for safe scheduled agents with governance gates, compliant with EU AI Act Art. 12, Colorado AI Act (SB 24-205), and NIST AI RMF. Every loop execution is verified, receipted, and fail-closed. MCP-native, works with CrewAI, LangGraph, Claude Code, Cursor.",
   "main": "dist/index.js",
@@ -15,7 +15,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
-    "prepublishOnly": "bash ../../ip-gate.sh ./dist"
+    "prepublishOnly": "bash ../../ip-gate.sh ./dist",
+    "icm:check": "bash icm/010-public-contract/done.sh && bash icm/010-public-contract/verify.sh"
   },
   "keywords": [
     "ai",
