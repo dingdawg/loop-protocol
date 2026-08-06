@@ -1,8 +1,19 @@
-# dingdawg-loop
+# DingDawg Loop Protocol
 
-**DingDawg Loop Protocol (DDLP)** — safe scheduled AI agents with governance gates.
+An MCP server for registering a described agent loop, manually evaluating one
+cycle, and retaining local loop records.
 
-Every loop execution is verified, receipted, and fail-closed. MCP-native. Works with CrewAI, LangGraph, Claude Code, and Cursor.
+## What it delivers
+
+- Stores a loop name, schedule text, action description, and risk tier locally.
+- Manually evaluates a registered loop through a local governance gate.
+- Records the gate decision and outcome locally.
+- Lets an operator list, pause, resume, and inspect loop records.
+
+The current release does not run a scheduler or execute the business action
+described by a loop. `execute_loop` evaluates and records the loop; the
+customer's separate system remains responsible for any email, API call, file
+change, payment, or other external action.
 
 ## Install
 
@@ -10,60 +21,34 @@ Every loop execution is verified, receipted, and fail-closed. MCP-native. Works 
 npx dingdawg-loop
 ```
 
-Or as an MCP server in Claude Desktop / Claude Code:
-
 ```json
-{
-  "mcpServers": {
-    "dingdawg-loop": {
-      "command": "npx",
-      "args": ["dingdawg-loop"]
-    }
-  }
-}
+{"mcpServers":{"dingdawg-loop":{"command":"npx","args":["dingdawg-loop"]}}}
 ```
 
-## What it does
+## Tools
 
-DDLP wraps any scheduled agent action with a governance gate that:
-- Evaluates the loop description before execution
-- Blocks destructive, financial, or sensitive operations until policy thresholds are met
-- Signs every execution with an Ed25519 receipt
-- Provides full audit history per loop
+| Tool | Outcome |
+|---|---|
+| `register_loop` | Stores a local definition; its schedule is not automatically run. |
+| `execute_loop` | Manually evaluates a loop and records the result; it does not perform the described external action. |
+| `list_loops` | Returns locally stored loop summaries. |
+| `pause_loop` / `resume_loop` | Changes whether manual evaluation is allowed. |
+| `loop_audit` | Returns locally stored evaluation history. |
 
-## MCP Tools
+The package does not custody money, authorize a payment, sign for a customer,
+or replace a customer-controlled scheduler, approval process, or source-system audit trail.
 
-| Tool | Description |
-|------|-------------|
-| `register_loop` | Register a new scheduled loop with name, description, cron, and governance policy |
-| `execute_loop` | Run one cycle of a registered loop — governance gate fires before any action |
-| `list_loops` | List all registered loops with status, last execution, and receipt count |
-| `pause_loop` | Pause a running loop — no executions until resumed |
-| `resume_loop` | Resume a paused loop |
-| `loop_audit` | Retrieve the full signed receipt audit trail for any loop |
+## Deterministic public contract
 
-## Governance gates
+The [public ICM contract](./icm/ROUTER.md) gives agents a small, versioned
+boundary for observable tools and limits without disclosing MiLA prompts, model
+routing, policy mechanics, credentials, or infrastructure.
 
-DDLP classifies every loop at registration time. High-risk categories require elevated approval:
-
-- **Destructive operations** — file deletion, database mutations, `DROP` statements
-- **External communications** — email sends, Slack messages, webhook calls
-- **Financial operations** — any spend, transfer, or payment action
-- **Sensitive data access** — PII reads, credential access, health records
-- **Bulk operations** — mass updates, batch sends, bulk deletes
-
-## Compatibility
-
-Works with any MCP-compatible AI client:
-- Claude Desktop / Claude Code
-- Cursor
-- CrewAI (via MCP bridge)
-- LangGraph (via MCP bridge)
+```bash
+npm run build
+npm run icm:check
+```
 
 ## License
 
-BUSL-1.1 — see [LICENSE](LICENSE)
-
-## Publisher
-
-DingDawg Enterprise — [hello@dingdawg.com](mailto:hello@dingdawg.com) — [dingdawg.com](https://dingdawg.com)
+MIT — see [LICENSE](LICENSE).

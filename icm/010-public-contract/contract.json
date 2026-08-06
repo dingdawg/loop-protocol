@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "dingdawg.loop.public.v1",
+  "package_name": "dingdawg-loop",
+  "scope": "Register, inspect, pause, resume, and manually evaluate local agent loops with local records.",
+  "tools": ["register_loop", "execute_loop", "list_loops", "pause_loop", "resume_loop", "loop_audit"],
+  "background_scheduler": false,
+  "external_business_action_execution": false,
+  "payment_authority": false,
+  "custody": false,
+  "secret_sauce_disclosure": false,
+  "evidence": "Local records; an evaluation decision is not proof that an external business action happened."
+}
